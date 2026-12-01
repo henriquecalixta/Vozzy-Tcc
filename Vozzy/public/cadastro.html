@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vozzy - Criar Conta</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="cadastro">
+
+  <div class="ambient-glow"></div>
+
+  <header class="navbar animate-fade-down">
+    <a href="/index.html" class="logo-area">
+      <div class="logo-icon"><i class="ph ph-headphones"></i></div>
+      <span class="logo-text">vozzy</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/index.html" class="nav-item">Início</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/index.html" class="search-btn" style="text-decoration: none;">
+        <i class="ph ph-arrow-left"></i>
+        <span>Voltar</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card glass-panel animate-scale-up">
+      <div class="auth-header">
+        <h1>Criar Conta</h1>
+        <p>Junte-se ao Vozzy e avalie suas músicas favoritas</p>
+      </div>
+
+      <form class="auth-form" id="formCadastro">
+        <div class="input-group">
+          <label for="username">Nome de Usuário</label>
+          <div class="input-field">
+            <i class="ph ph-user"></i>
+            <input type="text" id="username" placeholder="Seu apelido" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <div class="input-field">
+            <i class="ph ph-envelope-simple"></i>
+            <input type="email" id="email" placeholder="seu@email.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Senha</label>
+          <div class="input-field">
+            <i class="ph ph-lock-key"></i>
+            <input type="password" id="password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn glow-button">Criar Conta no Vozzy</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>Integração opcional</span>
+      </div>
+
+      <button type="button" class="spotify-btn" id="btnSpotify">
+        <i class="ph ph-spotify-logo"></i>
+        <span>Vincular Spotify</span>
+      </button>
+
+      <div class="auth-footer">
+        <p>Já tem uma conta? <a href="/login.html">Entrar</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/sanitize.js?v=4"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/auth.js?v=4"></script>
+  <script src="/js/components/stars.js?v=4"></script>
+  <script src="/js/components/modals.js?v=4"></script>
+  <script src="/js/components/streamingLinks.js?v=4"></script>
+  <script src="/js/components/reviewCard.js?v=4"></script>
+  <script src="/js/pages/home.js?v=4"></script>
+  <script src="/js/pages/perfil.js?v=4"></script>
+  <script src="/js/pages/avaliar.js?v=4"></script>
+  <script src="/js/pages/authPages.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>

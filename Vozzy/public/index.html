@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vozzy - Início</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="home">
+
+  <div class="ambient-glow"></div>
+
+  <header class="navbar animate-fade-down">
+    <div class="nav-left">
+      <a href="/index.html" class="logo-area">
+        <div class="logo-icon"><i class="ph ph-headphones"></i></div>
+        <span class="logo-text">vozzy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/index.html" class="nav-item active">Início</a>
+        <a class="nav-item nav-item-disabled" title="Selecione uma música no carrossel para avaliar">Avaliação</a>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-btn">
+        <i class="ph ph-magnifying-glass"></i>
+        <span>Pesquisar</span>
+      </div>
+
+      <div id="userLinkArea" class="user-link">
+        <a href="/cadastro.html">
+          <i class="ph ph-user-circle icon-btn"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dropdown de Notificações (fora do user-dropdown) -->
+  <div class="notification-dropdown glass-panel" id="notificationDropdown">
+    <div class="notification-dropdown-header">
+      <h4>Notificações</h4>
+      <button id="markAllReadBtn">Marcar como lidas</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <p class="notification-empty">Nenhuma notificação ainda.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Carrossel de Recomendações -->
+    <section class="carousel-section animate-scale-up">
+      <div class="carousel-wrapper">
+        <div class="tabs-grid">
+          <button class="tab" data-category="descubra">Descubra</button>
+          <button class="tab active" data-category="para-voce">Para Você</button>
+          <button class="tab" data-category="trends">Trends</button>
+        </div>
+
+        <div class="carousel-track">
+          <button class="nav-btn left-btn" id="prevBtn">
+            <i class="ph ph-caret-left"></i>
+          </button>
+
+          <div class="cards-viewport">
+            <div class="cards-container" id="cardsContainer">
+              <!-- Cards gerados via JS -->
+            </div>
+          </div>
+
+          <button class="nav-btn right-btn" id="nextBtn">
+            <i class="ph ph-caret-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed de Avaliações -->
+    <section class="feed-section animate-scale-up">
+      <h2 class="section-title">
+        <i class="ph ph-fire"></i>
+        Feed da Comunidade
+      </h2>
+      <div id="feedContainer" class="feed-container">
+        <p style="color: rgba(255,255,255,0.4); text-align: center;">Carregando...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts modulares (cache-busting via versão) -->
+  <script src="/js/sanitize.js?v=4"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/auth.js?v=4"></script>
+  <script src="/js/components/stars.js?v=4"></script>
+  <script src="/js/components/modals.js?v=4"></script>
+  <script src="/js/components/streamingLinks.js?v=4"></script>
+  <script src="/js/components/reviewCard.js?v=4"></script>
+  <script src="/js/pages/home.js?v=4"></script>
+  <script src="/js/pages/perfil.js?v=4"></script>
+  <script src="/js/pages/avaliar.js?v=4"></script>
+  <script src="/js/pages/authPages.js?v=4"></script>
+  <script src="/js/search.js?v=4"></script>
+  <script src="/js/carousel.js?v=4"></script>
+  <script src="/js/settings.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vozzy - Avaliar Música</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="avaliar">
+
+  <div class="ambient-glow"></div>
+
+  <header class="navbar animate-fade-down">
+    <div class="nav-left">
+      <a href="/index.html" class="logo-area">
+        <div class="logo-icon"><i class="ph ph-headphones"></i></div>
+        <span class="logo-text">vozzy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/index.html" class="nav-item">Início</a>
+        <a href="/avaliar.html" class="nav-item active">Avaliação</a>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-btn">
+        <i class="ph ph-magnifying-glass"></i>
+        <span>Pesquisar</span>
+      </div>
+      <div id="userLinkArea" class="user-link">
+        <a href="/cadastro.html"><i class="ph ph-user-circle icon-btn"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="notification-dropdown glass-panel" id="notificationDropdown">
+    <div class="notification-dropdown-header">
+      <h4>Notificações</h4>
+      <button id="markAllReadBtn">Marcar como lidas</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <p class="notification-empty">Nenhuma notificação ainda.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="eval-layout">
+      
+      <div class="left-col animate-slide-right">
+        <div class="cover-vinyl-wrapper" id="coverWrapper">
+          <div class="vinyl-slide-wrapper">
+            <div class="vinyl-disc spinning">
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+          <div class="music-cover-box" id="capaContainer">
+            <i class="ph ph-music-notes"></i>
+            <div class="play-overlay" id="playOverlay">
+              <i class="ph-fill ph-play" id="playIcon"></i>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="music-display-title" id="tituloMusica">carregando...</h1>
+        <span class="music-artist-name" id="artistaMusica"></span>
+        <div id="streamingLinksContainer"></div>
+        <div class="genre-tags" id="generoTags"></div>
+      </div>
+
+      <div class="right-col animate-slide-left">
+        
+        <div class="stars-section">
+          <h2>Avalie esta música</h2>
+          <div class="star-rating" id="starRating">
+            <span class="star" data-value="1"><i class="ph ph-star star-empty"></i><i class="ph-fill ph-star star-fill"></i></span>
+            <span class="star" data-value="2"><i class="ph ph-star star-empty"></i><i class="ph-fill ph-star star-fill"></i></span>
+            <span class="star" data-value="3"><i class="ph ph-star star-empty"></i><i class="ph-fill ph-star star-fill"></i></span>
+            <span class="star" data-value="4"><i class="ph ph-star star-empty"></i><i class="ph-fill ph-star star-fill"></i></span>
+            <span class="star" data-value="5"><i class="ph ph-star star-empty"></i><i class="ph-fill ph-star star-fill"></i></span>
+          </div>
+          <p class="rating-label" id="ratingLabel">0 de 5</p>
+        </div>
+
+        <div class="ai-description-box glass-panel">
+          <h3><i class="ph ph-robot"></i> (DLMGIA) Descrição Gerada por IA:</h3>
+          <p id="descricaoTexto" class="ia-placeholder">
+            <span class="ai-loading">Gerando descrição...</span>
+          </p>
+        </div>
+
+        <form class="eval-form" id="formAvaliacao">
+          <div class="input-group">
+            <label for="comentario">Seu Comentário</label>
+            <div class="input-field glass-panel">
+              <i class="ph ph-chat-text"></i>
+              <textarea id="comentario" rows="3" placeholder="Escreva o que você achou da música..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn glow-button">Publicar Avaliação</button>
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- Reviews desta música -->
+    <section class="track-reviews-section">
+      <div class="track-reviews-header">
+        <h2><i class="ph ph-chat-circle"></i> Avaliações desta música</h2>
+        <div class="track-reviews-stats">
+          <span class="track-avg">
+            <i class="ph-fill ph-star"></i>
+            <span id="trackAvgRating">-</span>
+          </span>
+          <span class="track-count"><span id="trackReviewCount">0</span> avaliações</span>
+        </div>
+      </div>
+      <div class="track-reviews-list" id="trackReviews">
+        <p class="track-reviews-empty">Carregando...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/sanitize.js?v=4"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/auth.js?v=4"></script>
+  <script src="/js/components/stars.js?v=4"></script>
+  <script src="/js/components/modals.js?v=4"></script>
+  <script src="/js/components/streamingLinks.js?v=4"></script>
+  <script src="/js/components/reviewCard.js?v=4"></script>
+  <script src="/js/pages/home.js?v=4"></script>
+  <script src="/js/pages/perfil.js?v=4"></script>
+  <script src="/js/pages/avaliar.js?v=4"></script>
+  <script src="/js/pages/authPages.js?v=4"></script>
+  <script src="/js/search.js?v=4"></script>
+  <script src="/js/settings.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>
